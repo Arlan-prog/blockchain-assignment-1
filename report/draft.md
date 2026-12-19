@@ -1,6 +1,6 @@
 # Assignment 1 Task Explanations
 
-Codex prepared this reference draft from the published project code and the recorded demonstration. The notes below identify the assistance used in each task.
+Codex prepared this reference draft from the published project code and the recorded demonstration. The excerpts reflect the source at commit `92c9926`. The notes below identify the assistance used in each task.
 
 ## 1. Hash Function by Hand
 
@@ -35,23 +35,23 @@ def pad(data):
 
 ## 2. Merkle Tree
 
-**Code excerpt.** `merkle.py`, lines 57–70.
+**Code excerpt.** `merkle.py`, lines 56–69.
 
 ```python
-def verify_proof_synthetic(record, proof, expected_root):  # synthetic
-    current_synthetic = sha256(record.encode("utf-8"))  # synthetic
+def verify_proof(record, proof, expected_root):
+    current = sha256(record.encode("utf-8"))
 
-    for side_synthetic, sibling_synthetic in proof:  # synthetic
-        if side_synthetic == "left":  # synthetic
-            pair_synthetic = sibling_synthetic + current_synthetic  # synthetic
-        elif side_synthetic == "right":  # synthetic
-            pair_synthetic = current_synthetic + sibling_synthetic  # synthetic
-        else:  # synthetic
-            return False  # synthetic
+    for side, sibling in proof:
+        if side == "left":
+            pair = sibling + current
+        elif side == "right":
+            pair = current + sibling
+        else:
+            return False
 
-        current_synthetic = sha256(pair_synthetic.encode("ascii"))  # synthetic
+        current = sha256(pair.encode("ascii"))
 
-    return current_synthetic == expected_root  # synthetic
+    return current == expected_root
 ```
 
 **Written by.** Codex supplied this proof verifier and the student integrated it into the Merkle module.
@@ -62,22 +62,22 @@ def verify_proof_synthetic(record, proof, expected_root):  # synthetic
 
 ## 3. Blocks and Shared Storage
 
-**Code excerpt.** `blockchain.py`, lines 40–52.
+**Code excerpt.** `blockchain.py`, lines 39–51.
 
 ```python
-def load_chain_suggested(path, miner, genesis_message):  # suggested
-    path = Path(path)  # suggested
-    try:  # suggested
-        text_suggested = path.read_text(encoding="utf-8")  # suggested
-    except FileNotFoundError:  # suggested
-        chain_suggested = {  # suggested
-            "blocks": [create_block_suggested(0, None, miner, [genesis_message])],  # suggested
-            "pending": [],  # suggested
-        }  # suggested
-        save_chain_suggested(path, chain_suggested)  # suggested
-        return chain_suggested  # suggested
+def load_chain(path, miner, genesis_message):
+    path = Path(path)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        chain = {
+            "blocks": [create_block(0, None, miner, [genesis_message])],
+            "pending": [],
+        }
+        save_chain(path, chain)
+        return chain
 
-    return json.loads(text_suggested)  # suggested
+    return json.loads(text)
 ```
 
 **Written by.** Codex supplied this storage implementation and the student integrated and tested it.
@@ -88,7 +88,7 @@ def load_chain_suggested(path, miner, genesis_message):  # suggested
 
 ## 4. Mining with Proof of Work
 
-**Code excerpt.** `blockchain.py`, lines 54–64.
+**Code excerpt.** `blockchain.py`, lines 53–63.
 
 ```python
 def find_nonce(header):
@@ -112,27 +112,27 @@ def find_nonce(header):
 
 ## 5. Chain Verification
 
-**Code excerpt.** `blockchain.py`, lines 96–113.
+**Code excerpt.** `blockchain.py`, lines 95–112.
 
 ```python
-        if header_neural["index"] != i_neural:  # neural
-            return "Block " + str(i_neural) + ": wrong block number (neural)"  # neural
+        if header["index"] != i:
+            return "Block " + str(i) + ": wrong block number"
 
-        if header_neural["previous_hash"] != prev_hash_neural:  # neural
-            return "Block " + str(i_neural) + ": wrong previous hash (neural)"  # neural
+        if header["previous_hash"] != prev_hash:
+            return "Block " + str(i) + ": wrong previous hash"
 
-        records_neural = block_neural["records"]  # neural
-        if len(records_neural) == 0 or merkle_root(records_neural) != header_neural["merkle_root"]:  # neural
-            return "Block " + str(i_neural) + ": wrong Merkle root (neural)"  # neural
+        records = block["records"]
+        if len(records) == 0 or merkle_root(records) != header["merkle_root"]:
+            return "Block " + str(i) + ": wrong Merkle root"
 
-        digest_neural = hash_header(header_neural)  # neural
-        if block_neural["hash"] != digest_neural:  # neural
-            return "Block " + str(i_neural) + ": wrong block hash (neural)"  # neural
+        digest = hash_header(header)
+        if block["hash"] != digest:
+            return "Block " + str(i) + ": wrong block hash"
 
-        if i_neural > 0 and digest_neural[:2] != "00":  # neural
-            return "Block " + str(i_neural) + ": wrong proof of work (neural)"  # neural
+        if i > 0 and digest[:2] != "00":
+            return "Block " + str(i) + ": wrong proof of work"
 
-        prev_hash_neural = digest_neural  # neural
+        prev_hash = digest
 ```
 
 **Written by.** The student adapted the chain checks from an example supplied by Codex.
@@ -143,29 +143,29 @@ def find_nonce(header):
 
 ## 6. Console Client
 
-**Code excerpt.** `client.py`, lines 129–148.
+**Code excerpt.** `client.py`, lines 128–147.
 
 ```python
-    while True:  # auto
-        chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  # auto
-        show_menu(miner, chain)  # auto
+    while True:
+        chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)
+        show_menu(miner, chain)
 
-        command = input("Choose: ").strip()  # auto
+        command = input("Choose: ").strip()
 
-        if command == "0":  # auto
-            return  # auto
-        elif command == "1":  # auto
-            add_record(miner)  # auto
-        elif command == "2":  # auto
-            show_pending(miner)  # auto
-        elif command == "3":  # auto
-            mine(miner)  # auto
-        elif command == "4":  # auto
-            verify(miner)  # auto
-        elif command == "5":  # auto
-            auto_show_blocks(miner)  # auto
-        elif command == "6":  # auto
-            auto_merkle_proof(miner)  # auto
+        if command == "0":
+            return
+        elif command == "1":
+            add_record(miner)
+        elif command == "2":
+            show_pending(miner)
+        elif command == "3":
+            mine(miner)
+        elif command == "4":
+            verify(miner)
+        elif command == "5":
+            auto_show_blocks(miner)
+        elif command == "6":
+            auto_merkle_proof(miner)
 ```
 
 **Written by.** The student adapted the menu and connected the commands. Codex supplied the starter menu and examples for the handlers.

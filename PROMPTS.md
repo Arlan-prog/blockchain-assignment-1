@@ -17,3 +17,7 @@ This log records representative requests from the project conversation. English 
 | Final audit | «И техническую работу всё 100% выполнено, да? Вот это GitHub, коммиты, вот эти все моменты» | Verified the public branch and the project from a clean copy. Added provenance markers to the identifiable Codex-derived Merkle, storage, verification, console, and test code. Preserved the earlier commit authors. |
 
 Codex also prepared this log and the README.
+
+## Attribution history
+
+The source at commit `1e47c0b` recorded identified Codex contributions through inline task markers and the genesis text `assisted by Codex`. Commit `92c9926` removed the inline markers and verification-message suffixes and changed the default genesis text to `Genesis`. The assistance recorded in this log applies to the corresponding examples and code in the project history.
