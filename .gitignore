@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+/chain.json
+/chain-*.json
+/report/*.docx
+/report/*.pdf
+/report/screenshots/
+~$*

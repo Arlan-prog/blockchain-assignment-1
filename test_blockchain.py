@@ -1,5 +1,8 @@
 import unittest
+from pathlib import Path  # [AI]
+from tempfile import TemporaryDirectory  # [AI]
 
+from blockchain import hash_header, load_chain, mine_block, save_chain, verify_chain  # [AI]
 from merkle import merkle_proof, merkle_root, verify_proof
 from sha256 import sha256
 
@@ -19,6 +22,7 @@ class BlockchainTests(unittest.TestCase):
 
         # подделанная запись не проходит
         self.assertFalse(verify_proof("x", proof, root))
+
     def test_sha256_empty(self):
         expected = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         self.assertEqual(sha256(b""), expected)
@@ -30,6 +34,36 @@ class BlockchainTests(unittest.TestCase):
     def test_merkle_root_three_records(self):
         expected = "0bdf27bf7ec894ca7cadfe491ec1a3ece840f117989e8c5e9bd7086467bf6c38"
         self.assertEqual(merkle_root(["a", "b", "c"]), expected)
+
+
+    def test_mining_saves_reward_records_and_proof_of_work(self):  # [AI]
+        with TemporaryDirectory() as folder:  # [AI]
+            path = Path(folder) / "chain.json"  # [AI]
+            transaction = "Alice -> Bob: 10"  # [AI]
+            chain = load_chain(path, "Miner1", "Genesis")  # [AI]
+            chain["pending"].append(transaction)  # [AI]
+            save_chain(path, chain)  # [AI]
+            block = mine_block(path, "Miner2", "Genesis")  # [AI]
+            saved = load_chain(path, "Miner1", "Genesis")  # [AI]
+
+            self.assertEqual(block["header"]["previous_hash"], chain["blocks"][0]["hash"])  # [AI]
+            self.assertEqual(block["records"], ["reward -> Miner2: 50", transaction])  # [AI]
+            self.assertTrue(block["hash"].startswith("00"))  # [AI]
+            self.assertEqual(block["hash"], hash_header(block["header"]))  # [AI]
+            self.assertEqual(saved["blocks"][-1], block)  # [AI]
+            self.assertEqual(saved["pending"], [])  # [AI]
+
+    def test_verify_chain_reports_the_first_changed_block(self):  # [AI]
+        with TemporaryDirectory() as folder:  # [AI]
+            path = Path(folder) / "chain.json"  # [AI]
+            mine_block(path, "Miner1", "Genesis")  # [AI]
+            chain = load_chain(path, "Miner2", "Genesis")  # [AI]
+
+            self.assertEqual(verify_chain(chain), "Blockchain is valid")  # [AI]
+            chain["blocks"][1]["records"][0] = "Changed record"  # [AI]
+            save_chain(path, chain)  # [AI]
+            saved = load_chain(path, "Miner2", "Genesis")  # [AI]
+            self.assertEqual(verify_chain(saved), "Block 1: wrong Merkle root")  # [AI]
 
 
 if __name__ == "__main__":
