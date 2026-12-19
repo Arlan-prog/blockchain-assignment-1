@@ -63,7 +63,7 @@ class BlockchainTests(unittest.TestCase):
             chain["blocks"][1]["records"][0] = "Changed record"  # [AI]
             save_chain(path, chain)  # [AI]
             saved = load_chain(path, "Miner2", "Genesis")  # [AI]
-            self.assertEqual(verify_chain(saved), "Block 1: wrong Merkle root")  # [AI]
+            self.assertEqual(verify_chain(saved), "Block 1: wrong Merkle root (neural)")  # [AI]
 
 
 if __name__ == "__main__":
