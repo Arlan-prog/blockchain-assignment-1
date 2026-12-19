@@ -1,3 +1,4 @@
+# Contains Codex-derived code. See PROMPTS.md for the source attribution.
 import unittest
 from pathlib import Path  # [AI]
 from tempfile import TemporaryDirectory  # [AI]
@@ -36,34 +37,34 @@ class BlockchainTests(unittest.TestCase):
         self.assertEqual(merkle_root(["a", "b", "c"]), expected)
 
 
-    def test_mining_saves_reward_records_and_proof_of_work(self):  # [AI]
-        with TemporaryDirectory() as folder:  # [AI]
-            path = Path(folder) / "chain.json"  # [AI]
-            transaction = "Alice -> Bob: 10"  # [AI]
-            chain = load_chain(path, "Miner1", "Genesis")  # [AI]
-            chain["pending"].append(transaction)  # [AI]
-            save_chain(path, chain)  # [AI]
-            block = mine_block(path, "Miner2", "Genesis")  # [AI]
-            saved = load_chain(path, "Miner1", "Genesis")  # [AI]
+    def test_mining_saves_reward_records_and_proof_of_work_artificial(self):  # [AI]
+        with TemporaryDirectory() as folder_artificial:  # [AI]
+            path_artificial = Path(folder_artificial) / "chain.json"  # [AI]
+            transaction_artificial = "Alice -> Bob: 10"  # [AI]
+            chain_artificial = load_chain(path_artificial, "Miner1", "Genesis")  # [AI]
+            chain_artificial["pending"].append(transaction_artificial)  # [AI]
+            save_chain(path_artificial, chain_artificial)  # [AI]
+            block_artificial = mine_block(path_artificial, "Miner2", "Genesis")  # [AI]
+            saved_artificial = load_chain(path_artificial, "Miner1", "Genesis")  # [AI]
 
-            self.assertEqual(block["header"]["previous_hash"], chain["blocks"][0]["hash"])  # [AI]
-            self.assertEqual(block["records"], ["reward -> Miner2: 50", transaction])  # [AI]
-            self.assertTrue(block["hash"].startswith("00"))  # [AI]
-            self.assertEqual(block["hash"], hash_header(block["header"]))  # [AI]
-            self.assertEqual(saved["blocks"][-1], block)  # [AI]
-            self.assertEqual(saved["pending"], [])  # [AI]
+            self.assertEqual(block_artificial["header"]["previous_hash"], chain_artificial["blocks"][0]["hash"])  # [AI]
+            self.assertEqual(block_artificial["records"], ["reward -> Miner2: 50", transaction_artificial])  # [AI]
+            self.assertTrue(block_artificial["hash"].startswith("00"))  # [AI]
+            self.assertEqual(block_artificial["hash"], hash_header(block_artificial["header"]))  # [AI]
+            self.assertEqual(saved_artificial["blocks"][-1], block_artificial)  # [AI]
+            self.assertEqual(saved_artificial["pending"], [])  # [AI]
 
-    def test_verify_chain_reports_the_first_changed_block(self):  # [AI]
-        with TemporaryDirectory() as folder:  # [AI]
-            path = Path(folder) / "chain.json"  # [AI]
-            mine_block(path, "Miner1", "Genesis")  # [AI]
-            chain = load_chain(path, "Miner2", "Genesis")  # [AI]
+    def test_verify_chain_reports_the_first_changed_block_artificial(self):  # [AI]
+        with TemporaryDirectory() as folder_artificial:  # [AI]
+            path_artificial = Path(folder_artificial) / "chain.json"  # [AI]
+            mine_block(path_artificial, "Miner1", "Genesis")  # [AI]
+            chain_artificial = load_chain(path_artificial, "Miner2", "Genesis")  # [AI]
 
-            self.assertEqual(verify_chain(chain), "Blockchain is valid")  # [AI]
-            chain["blocks"][1]["records"][0] = "Changed record"  # [AI]
-            save_chain(path, chain)  # [AI]
-            saved = load_chain(path, "Miner2", "Genesis")  # [AI]
-            self.assertEqual(verify_chain(saved), "Block 1: wrong Merkle root (neural)")  # [AI]
+            self.assertEqual(verify_chain(chain_artificial), "Blockchain is valid")  # [AI]
+            chain_artificial["blocks"][1]["records"][0] = "Changed record"  # [AI]
+            save_chain(path_artificial, chain_artificial)  # [AI]
+            saved_artificial = load_chain(path_artificial, "Miner2", "Genesis")  # [AI]
+            self.assertEqual(verify_chain(saved_artificial), "Block 1: wrong Merkle root (neural)")  # [AI]
 
 
 if __name__ == "__main__":
