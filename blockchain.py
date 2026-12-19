@@ -49,3 +49,34 @@ def load_chain(path, miner, genesis_message):
         return chain
 
     return json.loads(text)
+
+def find_nonce(header):
+    nonce = 0
+
+    while True:
+        header["nonce"] = nonce
+        digest = hash_header(header)
+
+        if digest[:2] == "00":
+            return digest
+
+        nonce += 1
+
+def mine_block(path, miner, genesis_message):
+    chain = load_chain(path, miner, genesis_message)
+
+    last_block = chain["blocks"][-1]
+    new_index = last_block["header"]["index"] + 1
+    prev_hash = last_block["hash"]
+
+    reward = "reward -> " + miner + ": 50"
+    records = [reward] + chain["pending"]
+
+    block = create_block(new_index, prev_hash, miner, records)
+    block["hash"] = find_nonce(block["header"])
+
+    chain["blocks"].append(block)
+    chain["pending"] = []
+    save_chain(path, chain)
+
+    return block
