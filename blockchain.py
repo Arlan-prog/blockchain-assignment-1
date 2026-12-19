@@ -80,3 +80,35 @@ def mine_block(path, miner, genesis_message):
     save_chain(path, chain)
 
     return block
+def verify_chain(chain):
+    blocks = chain["blocks"]
+
+    if len(blocks) == 0:
+        return "Blockchain has no genesis block"
+
+    prev_hash = None
+
+    for i in range(len(blocks)):
+        block = blocks[i]
+        header = block["header"]
+
+        if header["index"] != i:
+            return "Block " + str(i) + ": wrong block number"
+
+        if header["previous_hash"] != prev_hash:
+            return "Block " + str(i) + ": wrong previous hash"
+
+        records = block["records"]
+        if len(records) == 0 or merkle_root(records) != header["merkle_root"]:
+            return "Block " + str(i) + ": wrong Merkle root"
+
+        digest = hash_header(header)
+        if block["hash"] != digest:
+            return "Block " + str(i) + ": wrong block hash"
+
+        if i > 0 and digest[:2] != "00":
+            return "Block " + str(i) + ": wrong proof of work"
+
+        prev_hash = digest
+
+    return "Blockchain is valid"
