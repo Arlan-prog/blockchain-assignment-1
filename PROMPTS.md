@@ -21,3 +21,5 @@ Codex also prepared this log and the README.
 ## Attribution history
 
 The source at commit `1e47c0b` recorded identified Codex contributions through inline task markers and the genesis text `assisted by Codex`. Commit `92c9926` removed the inline markers and verification-message suffixes and changed the default genesis text to `Genesis`. The assistance recorded in this log applies to the corresponding examples and code in the project history.
+
+The task-specific markers and genesis credit were restored for submission. The underlying task implementations and contributor history were retained.
