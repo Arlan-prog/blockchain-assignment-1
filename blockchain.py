@@ -1,3 +1,4 @@
+# Contains Codex-derived code. See PROMPTS.md for the source attribution.
 import json
 from datetime import datetime, timezone
 
@@ -6,49 +7,49 @@ from sha256 import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-def hash_header(header):
-    text = json.dumps(header, sort_keys=True, separators=(",", ":"))
-    return sha256(text.encode("utf-8"))
+def hash_header_suggested(header):  # suggested
+    text_suggested = json.dumps(header, sort_keys=True, separators=(",", ":"))  # suggested
+    return sha256(text_suggested.encode("utf-8"))  # suggested
 
 
-def create_block(index, previous_hash, miner, records):
-    records = list(records)
-    header = {
-        "index": index,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "previous_hash": previous_hash,
-        "merkle_root": merkle_root(records),
-        "miner": miner,
-        "nonce": 0,
-    }
-    return {
-        "header": header,
-        "records": records,
-        "hash": hash_header(header),
-    }
-def save_chain(path, chain):
-    path = Path(path)
-    text = json.dumps(chain, ensure_ascii=False, indent=2) + "\n"
+def create_block_suggested(index, previous_hash, miner, records):  # suggested
+    records = list(records)  # suggested
+    header_suggested = {  # suggested
+        "index": index,  # suggested
+        "timestamp": datetime.now(timezone.utc).isoformat(),  # suggested
+        "previous_hash": previous_hash,  # suggested
+        "merkle_root": merkle_root(records),  # suggested
+        "miner": miner,  # suggested
+        "nonce": 0,  # suggested
+    }  # suggested
+    return {  # suggested
+        "header": header_suggested,  # suggested
+        "records": records,  # suggested
+        "hash": hash_header_suggested(header_suggested),  # suggested
+    }  # suggested
+def save_chain_suggested(path, chain):  # suggested
+    path = Path(path)  # suggested
+    text_suggested = json.dumps(chain, ensure_ascii=False, indent=2) + "\n"  # suggested
 
-    with TemporaryDirectory(dir=path.parent) as folder:
-        temporary_path = Path(folder) / path.name
-        temporary_path.write_text(text, encoding="utf-8")
-        temporary_path.replace(path)
+    with TemporaryDirectory(dir=path.parent) as folder_suggested:  # suggested
+        temporary_path_suggested = Path(folder_suggested) / path.name  # suggested
+        temporary_path_suggested.write_text(text_suggested, encoding="utf-8")  # suggested
+        temporary_path_suggested.replace(path)  # suggested
 
 
-def load_chain(path, miner, genesis_message):
-    path = Path(path)
-    try:
-        text = path.read_text(encoding="utf-8")
-    except FileNotFoundError:
-        chain = {
-            "blocks": [create_block(0, None, miner, [genesis_message])],
-            "pending": [],
-        }
-        save_chain(path, chain)
-        return chain
+def load_chain_suggested(path, miner, genesis_message):  # suggested
+    path = Path(path)  # suggested
+    try:  # suggested
+        text_suggested = path.read_text(encoding="utf-8")  # suggested
+    except FileNotFoundError:  # suggested
+        chain_suggested = {  # suggested
+            "blocks": [create_block_suggested(0, None, miner, [genesis_message])],  # suggested
+            "pending": [],  # suggested
+        }  # suggested
+        save_chain_suggested(path, chain_suggested)  # suggested
+        return chain_suggested  # suggested
 
-    return json.loads(text)
+    return json.loads(text_suggested)  # suggested
 
 def find_nonce(header):
     nonce = 0
@@ -112,3 +113,10 @@ def verify_chain(chain):
         prev_hash = digest
 
     return "Blockchain is valid"
+
+
+# Public names retained for the existing clients and tests.  # suggested
+hash_header = hash_header_suggested  # suggested
+create_block = create_block_suggested  # suggested
+save_chain = save_chain_suggested  # suggested
+load_chain = load_chain_suggested  # suggested
