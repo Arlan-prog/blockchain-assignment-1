@@ -1,3 +1,4 @@
+# Contains Codex-derived code. See PROMPTS.md for the source attribution.
 from sha256 import sha256
 
 
@@ -23,47 +24,53 @@ def merkle_root(records):
 
     return hashes[0]
 
-def parent_level(hashes):
-    if len(hashes) % 2 == 1:
-        hashes = hashes + [hashes[-1]]
+def parent_level_synthetic(hashes):  # synthetic
+    if len(hashes) % 2 == 1:  # synthetic
+        hashes = hashes + [hashes[-1]]  # synthetic
 
-    parents = []
-    for i in range(0, len(hashes), 2):
-        pair = hashes[i] + hashes[i + 1]
-        parents.append(sha256(pair.encode("ascii")))
+    parents_synthetic = []  # synthetic
+    for i_synthetic in range(0, len(hashes), 2):  # synthetic
+        pair_synthetic = hashes[i_synthetic] + hashes[i_synthetic + 1]  # synthetic
+        parents_synthetic.append(sha256(pair_synthetic.encode("ascii")))  # synthetic
 
-    return parents
+    return parents_synthetic  # synthetic
 
 
-def merkle_proof(records, index):
-    if not 0 <= index < len(records):
-        raise IndexError("Record index is out of range")
+def merkle_proof_synthetic(records, index):  # synthetic
+    if not 0 <= index < len(records):  # synthetic
+        raise IndexError("Record index is out of range")  # synthetic
 
-    hashes = [sha256(record.encode("utf-8")) for record in records]
-    proof = []
+    hashes_synthetic = [sha256(record.encode("utf-8")) for record in records]  # synthetic
+    proof_synthetic = []  # synthetic
 
-    while len(hashes) > 1:
-        if index % 2 == 1:
-            proof.append(("left", hashes[index - 1]))
-        else:
-            neighbor = min(index + 1, len(hashes) - 1)
-            proof.append(("right", hashes[neighbor]))
+    while len(hashes_synthetic) > 1:  # synthetic
+        if index % 2 == 1:  # synthetic
+            proof_synthetic.append(("left", hashes_synthetic[index - 1]))  # synthetic
+        else:  # synthetic
+            neighbor_synthetic = min(index + 1, len(hashes_synthetic) - 1)  # synthetic
+            proof_synthetic.append(("right", hashes_synthetic[neighbor_synthetic]))  # synthetic
 
-        hashes = parent_level(hashes)
-        index //= 2
+        hashes_synthetic = parent_level_synthetic(hashes_synthetic)  # synthetic
+        index //= 2  # synthetic
 
-    return proof
-def verify_proof(record, proof, expected_root):
-    current = sha256(record.encode("utf-8"))
+    return proof_synthetic  # synthetic
+def verify_proof_synthetic(record, proof, expected_root):  # synthetic
+    current_synthetic = sha256(record.encode("utf-8"))  # synthetic
 
-    for side, sibling in proof:
-        if side == "left":
-            pair = sibling + current
-        elif side == "right":
-            pair = current + sibling
-        else:
-            return False
+    for side_synthetic, sibling_synthetic in proof:  # synthetic
+        if side_synthetic == "left":  # synthetic
+            pair_synthetic = sibling_synthetic + current_synthetic  # synthetic
+        elif side_synthetic == "right":  # synthetic
+            pair_synthetic = current_synthetic + sibling_synthetic  # synthetic
+        else:  # synthetic
+            return False  # synthetic
 
-        current = sha256(pair.encode("ascii"))
+        current_synthetic = sha256(pair_synthetic.encode("ascii"))  # synthetic
 
-    return current == expected_root
+    return current_synthetic == expected_root  # synthetic
+
+
+# Public names retained for the existing clients and tests.  # synthetic
+parent_level = parent_level_synthetic  # synthetic
+merkle_proof = merkle_proof_synthetic  # synthetic
+verify_proof = verify_proof_synthetic  # synthetic
