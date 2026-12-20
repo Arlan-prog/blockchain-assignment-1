@@ -10,7 +10,7 @@ from blockchain import load_chain, mine_block, save_chain, verify_chain
 
 CHAIN_PATH = Path(__file__).with_name("chain.json")
 AUTHOR = "Akytuly Ardak"
-GENESIS_MESSAGE = "assisted by Codex" 
+GENESIS_MESSAGE = "Genesis block"
 
 
 def show_menu(miner, chain):
