@@ -2,6 +2,8 @@
 
 AITU Blockchain Technologies 1, Assignment 1. This Python console project implements SHA-256, a Merkle tree, and a shared blockchain with a simple proof-of-work rule.
 
+Source snapshot on `assignment-1`: [`596f36e2916f29106b7b6bb4b0f8d4ff790749e1`](https://github.com/Arlan-prog/blockchain-assignment-1/commit/596f36e2916f29106b7b6bb4b0f8d4ff790749e1).
+
 ## Run the demo
 
 Use Python 3. The project uses the standard library and requires no package installation. From the repository root, start a client in each of two terminal windows.
@@ -14,7 +16,7 @@ python3 -B client.py Miner1
 python3 -B client.py Miner2
 ```
 
-Both clients use `chain.json` next to `client.py`.
+Both clients use `chain.json` next to `client.py`. When the file is missing, the client creates a chain with `Genesis block` as the first record.
 
 | Command | Action |
 | --- | --- |
@@ -60,10 +62,6 @@ python3 -B -c 'from sha256 import sha256; print((int(sha256(b"abc"), 16) ^ int(s
 - `client.py` connects the console commands to the shared chain.
 - `test_blockchain.py` contains the automated checks.
 
-## Limits and contribution
+## Limits
 
 **This simplified project is for learning only. It has not been audited. Never use it for real data or money.** Records are plain text. The demo uses one shared local file, sequential writes from the clients, and a fixed two-digit hexadecimal mining target.
-
-The student assembled and ran the project, implemented variants of the SHA-256 routines and nonce loop, and ran the SHA-256, Merkle, and mining checks. Codex supplied examples for SHA-256, the Merkle tree, chain storage, mining and verification, and the console client. The student reported writing the padding variant. Akytuly Ardak wrote the Merkle root routine, integrated the Merkle module, and ran its tests. 
-
-
