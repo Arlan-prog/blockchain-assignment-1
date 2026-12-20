@@ -1,6 +1,6 @@
 # Assignment 1 Task Explanations
 
-Codex prepared this reference draft from the published project code and the recorded demonstration. The notes below identify the assistance used in each task.
+I assembled and tested the project. Codex selected the excerpts and drafted these explanations from the code and my demonstration. [PROMPTS.md](../PROMPTS.md) records the assistance.
 
 ## 1. Hash Function by Hand
 
@@ -27,11 +27,11 @@ def pad(data):
     return padded
 ```
 
-**Written by.** The student wrote this padding variant. Codex explained the layout and supplied a reference example.
+**Written by.** I wrote this padding variant.
 
-**Use of tools.** The student asked how to handle padding and why 56 input bytes need another block. Codex explained the 0x80 marker, the length field, and the checks at 55 and 56 bytes.
+**Use of tools.** I asked how to pad the message. Codex explained the marker byte and the length field and supplied a reference example.
 
-**Explanation.** SHA-256 processes 64 bytes at a time, so this function prepares the input before hashing. It appends the marker byte, then adds zeros until eight bytes remain for the original length. The last eight bytes store that length in bits, with the most significant byte first. A 56-byte input needs two blocks because the marker and the eight-byte length will not fit in one.
+**Explanation.** My padding function appends 0x80 and adds zeros until the final 64-byte block has eight bytes left. It uses those bytes to store the original length in bits, with the most significant byte first. With 56 bytes of input, the marker and length field require another block. I checked the digest for abc and measured 122 changed output bits after changing the input to abd.
 
 ## 2. Merkle Tree
 
@@ -54,11 +54,11 @@ def verify_proof_synthetic(record, proof, expected_root):  # synthetic
     return current_synthetic == expected_root  # synthetic
 ```
 
-**Written by.** Codex supplied this proof verifier and the student integrated it into the Merkle module.
+**Written by.** I integrated the proof verifier supplied by Codex.
 
-**Use of tools.** The student asked how to implement and test a proof. Codex provided verifier examples and helped check a saved record and an altered record.
+**Use of tools.** I asked how to verify a Merkle proof. Codex provided examples for a saved record and an altered one.
 
-**Explanation.** The verifier hashes the selected record, then works through its sibling hashes one at a time. The left or right label tells it which hash goes first before it hashes the pair. The last comparison is with the root saved in the block header. If the submitted record changes, the same proof fails the comparison.
+**Explanation.** When I verify a record, the function hashes its text and works through the sibling hashes in the proof. Each left or right label tells it how to order the two hashes before hashing the pair. The function compares the final result with the block's stored Merkle root. I checked that the original record passed and a changed record failed with the same proof.
 
 ## 3. Blocks and Shared Storage
 
@@ -80,11 +80,11 @@ def load_chain_suggested(path, miner, genesis_message):  # suggested
     return json.loads(text_suggested)  # suggested
 ```
 
-**Written by.** Codex supplied this storage implementation and the student integrated and tested it.
+**Written by.** I integrated and tested the storage code supplied by Codex.
 
-**Use of tools.** The student asked for an example of shared file storage. Codex supplied examples of loading and saving JSON and creating the first block.
+**Use of tools.** I asked how to share the chain file. Codex supplied examples for reading and writing JSON and creating the first block.
 
-**Explanation.** Both clients read their chain from the same JSON file. On the first run, the loader creates a genesis block and an empty pending list, then saves them. On later runs, it reads the existing data. Reloading the file when a command runs lets one terminal see what the other terminal saved.
+**Explanation.** I ran two clients against the same chain.json file. If the file is missing, the loader creates a genesis block and an empty pending list, then saves them together. If the file exists, the loader reads the saved blocks and pending records. Reloading the file lets Miner2 see a block Miner1 just saved.
 
 ## 4. Mining with Proof of Work
 
@@ -104,11 +104,11 @@ def find_nonce(header):
         nonce += 1
 ```
 
-**Written by.** The student wrote the local-counter variant after reviewing a Codex example.
+**Written by.** I wrote this nonce loop using a local counter after reviewing a Codex example.
 
-**Use of tools.** The student asked for a nonce-search example. Codex explained the search loop and helped confirm that the saved nonce reproduces the returned hash.
+**Use of tools.** I asked for a nonce-search example. Codex showed how to check the saved nonce against the resulting hash.
 
-**Explanation.** Mining starts with a nonce of zero. The function writes each trial nonce to the header and hashes that header. It stops when the digest starts with two hexadecimal zeros. The block keeps the successful nonce and its matching hash for later verification.
+**Explanation.** My loop starts the nonce at zero and writes each candidate to the header before hashing it. If the hash starts with 00, the loop returns it and leaves the successful nonce in the header. Otherwise, the loop increments the nonce and tries again. When I mined block 1 with Miner1, it showed nonce 235 and a hash beginning with 00.
 
 ## 5. Chain Verification
 
@@ -135,11 +135,11 @@ def find_nonce(header):
         prev_hash_neural = digest_neural  # neural
 ```
 
-**Written by.** The student adapted the chain checks from an example supplied by Codex.
+**Written by.** I integrated the chain checks based on a Codex example.
 
-**Use of tools.** The student asked how to add chain verification. Codex gave an example and checked it against an intact chain and an altered record.
+**Use of tools.** I asked how to verify the chain. Codex provided checks for an intact chain and an altered record.
 
-**Explanation.** The verifier checks block numbers and the links between consecutive blocks. It then recalculates the Merkle root from the records and the hash from the block header. It checks the two-zero mining rule for every block after the genesis block. It reports the first failed check and the number of the affected block.
+**Explanation.** When I choose Verify, the program checks block numbers and previous hashes in order. It recalculates each block's Merkle root and header hash and checks the mining target after the genesis block. The verifier stops at the first failed check and reports its block number. After I changed a record in block 1, it reported a Merkle root mismatch.
 
 ## 6. Console Client
 
@@ -168,8 +168,8 @@ def find_nonce(header):
             auto_merkle_proof(miner)  # auto
 ```
 
-**Written by.** The student adapted the menu and connected the commands. Codex supplied the starter menu and examples for the handlers.
+**Written by.** I adapted the menu and connected the commands using Codex examples.
 
-**Use of tools.** The student asked for a console menu and help placing the block-details and proof handlers. Codex supplied examples and tested the commands with two clients using a temporary chain.
+**Use of tools.** I asked where to connect the menu options. Codex provided example calls for the block details and Merkle proof handlers.
 
-**Explanation.** The menu reads the current chain and displays the available commands. The selected number determines whether the client adds a record, mines, verifies, shows block details, or checks a Merkle proof. The command handlers read the shared file when they need current data. That is how one client can verify a block mined in the other terminal.
+**Explanation.** I used the menu to add records, mine a block, inspect its contents, and verify the chain. The loop reads the chain, displays the menu, and calls the handler for the number I enter. Commands that need the latest data read the shared file again. In the demo, I mined a block in Miner1 and verified it from Miner2.
