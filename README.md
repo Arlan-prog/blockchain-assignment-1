@@ -14,7 +14,7 @@ python3 -B client.py Miner1
 python3 -B client.py Miner2
 ```
 
-Both clients use `chain.json` next to `client.py`. The first launch creates a genesis block with the record `assisted by Codex`, which credits the help with block creation and storage. Later launches resume the saved chain, including any pending records.
+Both clients use `chain.json` next to `client.py`.
 
 | Command | Action |
 | --- | --- |

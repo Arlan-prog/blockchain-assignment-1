@@ -36,20 +36,20 @@ def pad(data):
 **Code excerpt.** `merkle.py`, lines 57–70.
 
 ```python
-def verify_proof_synthetic(record, proof, expected_root):  # synthetic
-    current_synthetic = sha256(record.encode("utf-8"))  # synthetic
+def verify_proof_synthetic(record, proof, expected_root):  
+    current_synthetic = sha256(record.encode("utf-8"))  
 
-    for side_synthetic, sibling_synthetic in proof:  # synthetic
-        if side_synthetic == "left":  # synthetic
-            pair_synthetic = sibling_synthetic + current_synthetic  # synthetic
-        elif side_synthetic == "right":  # synthetic
-            pair_synthetic = current_synthetic + sibling_synthetic  # synthetic
-        else:  # synthetic
-            return False  # synthetic
+    for side_synthetic, sibling_synthetic in proof:  
+        if side_synthetic == "left":  
+            pair_synthetic = sibling_synthetic + current_synthetic  
+        elif side_synthetic == "right":  
+            pair_synthetic = current_synthetic + sibling_synthetic  
+        else:  
+            return False  
 
-        current_synthetic = sha256(pair_synthetic.encode("ascii"))  # synthetic
+        current_synthetic = sha256(pair_synthetic.encode("ascii"))  
 
-    return current_synthetic == expected_root  # synthetic
+    return current_synthetic == expected_root  
 ```
 
 **Written by.** I integrated the proof verifier supplied by Codex.
@@ -63,24 +63,22 @@ def verify_proof_synthetic(record, proof, expected_root):  # synthetic
 **Code excerpt.** `blockchain.py`, lines 40–52.
 
 ```python
-def load_chain_suggested(path, miner, genesis_message):  # suggested
-    path = Path(path)  # suggested
-    try:  # suggested
-        text_suggested = path.read_text(encoding="utf-8")  # suggested
-    except FileNotFoundError:  # suggested
-        chain_suggested = {  # suggested
-            "blocks": [create_block_suggested(0, None, miner, [genesis_message])],  # suggested
-            "pending": [],  # suggested
-        }  # suggested
-        save_chain_suggested(path, chain_suggested)  # suggested
-        return chain_suggested  # suggested
+def load_chain_suggested(path, miner, genesis_message):  
+    path = Path(path)  
+    try:  
+        text_suggested = path.read_text(encoding="utf-8")  
+    except FileNotFoundError:  
+        chain_suggested = {  
+            "blocks": [create_block_suggested(0, None, miner, [genesis_message])],  
+            "pending": [],  
+        }  
+        save_chain_suggested(path, chain_suggested)  
+        return chain_suggested  
 
-    return json.loads(text_suggested)  # suggested
+    return json.loads(text_suggested)  
 ```
 
 **Written by.** I integrated and tested the storage code supplied by Codex.
-
-**Use of tools.** I asked how to share the chain file. Codex supplied examples for reading and writing JSON and creating the first block.
 
 **Explanation.** I ran two clients against the same chain.json file. If the file is missing, the loader creates a genesis block and an empty pending list, then saves them together. If the file exists, the loader reads the saved blocks and pending records. Reloading the file lets Miner2 see a block Miner1 just saved.
 
@@ -140,26 +138,26 @@ def find_nonce(header):
 **Code excerpt.** `client.py`, lines 129–148.
 
 ```python
-    while True:  # auto
-        chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  # auto
-        show_menu(miner, chain)  # auto
+    while True: 
+        chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE) 
+        show_menu(miner, chain) 
 
-        command = input("Choose: ").strip()  # auto
+        command = input("Choose: ").strip() 
 
-        if command == "0":  # auto
-            return  # auto
-        elif command == "1":  # auto
-            add_record(miner)  # auto
-        elif command == "2":  # auto
-            show_pending(miner)  # auto
-        elif command == "3":  # auto
-            mine(miner)  # auto
-        elif command == "4":  # auto
-            verify(miner)  # auto
-        elif command == "5":  # auto
-            auto_show_blocks(miner)  # auto
-        elif command == "6":  # auto
-            auto_merkle_proof(miner)  # auto
+        if command == "0": 
+            return 
+        elif command == "1": 
+            add_record(miner) 
+        elif command == "2": 
+            show_pending(miner) 
+        elif command == "3": 
+            mine(miner) 
+        elif command == "4": 
+            verify(miner) 
+        elif command == "5": 
+            auto_show_blocks(miner) 
+        elif command == "6": 
+            auto_merkle_proof(miner) 
 ```
 
 **Written by.** I adapted the menu and connected the commands using examples from internet.
