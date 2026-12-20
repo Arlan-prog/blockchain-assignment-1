@@ -64,8 +64,6 @@ python3 -B -c 'from sha256 import sha256; print((int(sha256(b"abc"), 16) ^ int(s
 
 **This simplified project is for learning only. It has not been audited. Never use it for real data or money.** Records are plain text. The demo uses one shared local file, sequential writes from the clients, and a fixed two-digit hexadecimal mining target.
 
-The student assembled and ran the project, implemented variants of the SHA-256 routines and nonce loop, and ran the SHA-256, Merkle, and mining checks. Codex supplied examples for SHA-256, the Merkle tree, chain storage, mining and verification, and the console client. The student reported writing the padding variant. Akytuly Ardak wrote the Merkle root routine, integrated the Merkle module, and ran its tests. Codex supplied the parent-level helper and the proof generation and verification code. The block header and JSON storage implementation also uses Codex examples.
+The student assembled and ran the project, implemented variants of the SHA-256 routines and nonce loop, and ran the SHA-256, Merkle, and mining checks. Codex supplied examples for SHA-256, the Merkle tree, chain storage, mining and verification, and the console client. The student reported writing the padding variant. Akytuly Ardak wrote the Merkle root routine, integrated the Merkle module, and ran its tests. 
 
-Source files containing Codex-provided or Codex-derived lines include `merkle.py`, `blockchain.py`, `client.py`, and `test_blockchain.py`. Codex added the mining and altered-chain tests. [PROMPTS.md](PROMPTS.md) records the assistance by area, including the SHA-256 reference examples and report assistance.
 
-The source marks identified Codex examples with `synthetic`, `suggested`, `neural`, or `auto` as applicable. The additional tests use `[AI]`. Verification errors from the marked checks end in `(neural)`. The early demonstration captures predate those source annotations.

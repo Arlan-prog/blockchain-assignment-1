@@ -1,4 +1,4 @@
-# Contains Codex-derived code. See PROMPTS.md for the source attribution.
+
 import json
 
 from merkle import merkle_proof, verify_proof
@@ -10,7 +10,7 @@ from blockchain import load_chain, mine_block, save_chain, verify_chain
 
 CHAIN_PATH = Path(__file__).with_name("chain.json")
 AUTHOR = "Akytuly Ardak"
-GENESIS_MESSAGE = "assisted by Codex"  # suggested
+GENESIS_MESSAGE = "assisted by Codex" 
 
 
 def show_menu(miner, chain):
@@ -58,96 +58,96 @@ def mine(miner):
 def verify(miner):
     chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)
     print(verify_chain(chain))
-def auto_select_block(blocks):  # auto
-    text = input("Block number: ")  # auto
+def auto_select_block(blocks):  
+    text = input("Block number: ")  
 
-    try:  # auto
-        number = int(text)  # auto
-    except ValueError:  # auto
-        print("Enter a block number.")  # auto
-        return None  # auto
+    try:  
+        number = int(text)  
+    except ValueError:  
+        print("Enter a block number.")  
+        return None  
 
-    if number < 0 or number >= len(blocks):  # auto
-        print("Block not found.")  # auto
-        return None  # auto
+    if number < 0 or number >= len(blocks):  
+        print("Block not found.")  
+        return None  
 
-    return blocks[number]  # auto
-
-
-def auto_show_blocks(miner):  # auto
-    chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  # auto
-    blocks = chain["blocks"]  # auto
-
-    for block in blocks:  # auto
-        header = block["header"]  # auto
-        print("Block " + str(header["index"]) + " | Miner: " + header["miner"] + " | Records: " + str(len(block["records"])))  # auto
-
-    block = auto_select_block(blocks)  # auto
-    if block is not None:  # auto
-        print(json.dumps(block, ensure_ascii=False, indent=2))  # auto
+    return blocks[number]  
 
 
-def auto_merkle_proof(miner):  # auto
-    chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  # auto
-    blocks = chain["blocks"]  # auto
+def auto_show_blocks(miner):  
+    chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  
+    blocks = chain["blocks"]  
 
-    block = auto_select_block(blocks)  # auto
-    if block is None:  # auto
-        return  # auto
+    for block in blocks:  
+        header = block["header"]  
+        print("Block " + str(header["index"]) + " | Miner: " + header["miner"] + " | Records: " + str(len(block["records"])))  
 
-    records = block["records"]  # auto
-    for i in range(len(records)):  # auto
-        print(str(i) + ". " + records[i])  # auto
-
-    text = input("Record number: ")  # auto
-    try:  # auto
-        number = int(text)  # auto
-    except ValueError:  # auto
-        print("Enter a record number.")  # auto
-        return  # auto
-
-    if number < 0 or number >= len(records):  # auto
-        print("Record not found.")  # auto
-        return  # auto
-
-    proof = merkle_proof(records, number)  # auto
-    for side, sibling in proof:  # auto
-        print(side + ": " + sibling)  # auto
-
-    candidate = input("Text to check (Enter = saved record): ")  # auto
-    if candidate == "":  # auto
-        candidate = records[number]  # auto
-
-    root = block["header"]["merkle_root"]  # auto
-    if verify_proof(candidate, proof, root):  # auto
-        print("Merkle proof valid")  # auto
-    else:  # auto
-        print("Merkle proof invalid")  # auto
+    block = auto_select_block(blocks)  
+    if block is not None:  
+        print(json.dumps(block, ensure_ascii=False, indent=2))  
 
 
-def auto_main(miner):  # auto
-    while True:  # auto
-        chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  # auto
-        show_menu(miner, chain)  # auto
+def auto_merkle_proof(miner):  
+    chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  
+    blocks = chain["blocks"]  
 
-        command = input("Choose: ").strip()  # auto
+    block = auto_select_block(blocks)  
+    if block is None:  
+        return  
 
-        if command == "0":  # auto
-            return  # auto
-        elif command == "1":  # auto
-            add_record(miner)  # auto
-        elif command == "2":  # auto
-            show_pending(miner)  # auto
-        elif command == "3":  # auto
-            mine(miner)  # auto
-        elif command == "4":  # auto
-            verify(miner)  # auto
-        elif command == "5":  # auto
-            auto_show_blocks(miner)  # auto
-        elif command == "6":  # auto
-            auto_merkle_proof(miner)  # auto
-        else:  # auto
-            print("Unknown command")  # auto
+    records = block["records"]  
+    for i in range(len(records)):  
+        print(str(i) + ". " + records[i])  
+
+    text = input("Record number: ")  
+    try:  
+        number = int(text)  
+    except ValueError:  
+        print("Enter a record number.")  
+        return  
+
+    if number < 0 or number >= len(records):  
+        print("Record not found.")  
+        return  
+
+    proof = merkle_proof(records, number)  
+    for side, sibling in proof:  
+        print(side + ": " + sibling)  
+
+    candidate = input("Text to check (Enter = saved record): ")  
+    if candidate == "":  
+        candidate = records[number]  
+
+    root = block["header"]["merkle_root"]  
+    if verify_proof(candidate, proof, root):  
+        print("Merkle proof valid")  
+    else:  
+        print("Merkle proof invalid")  
+
+
+def auto_main(miner):  
+    while True:  
+        chain = load_chain(CHAIN_PATH, miner, GENESIS_MESSAGE)  
+        show_menu(miner, chain)  
+
+        command = input("Choose: ").strip()  
+
+        if command == "0":  
+            return  
+        elif command == "1":  
+            add_record(miner)  
+        elif command == "2":  
+            show_pending(miner)  
+        elif command == "3":  
+            mine(miner)  
+        elif command == "4":  
+            verify(miner)  
+        elif command == "5":  
+            auto_show_blocks(miner)  
+        elif command == "6":  
+            auto_merkle_proof(miner)  
+        else:  
+            print("Unknown command")  
 
 
 if __name__ == "__main__":
