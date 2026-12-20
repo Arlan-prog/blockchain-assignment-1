@@ -1,10 +1,10 @@
 # Assignment 1 Task Explanations
 
-I assembled and tested the project. [PROMPTS.md](../PROMPTS.md) records the assistance.
+I assembled and tested the project and revised this reference draft. Codex selected the excerpts and drafted the initial explanations. [PROMPTS.md](../PROMPTS.md) records the assistance.
 
 ## 1. Hash Function by Hand
 
- **Code excerpt.**`sha256.py`, lines 25–42.
+**Code excerpt.** `sha256.py`, lines 25–42.
 
 ```python
 def pad(data):
@@ -54,9 +54,9 @@ def verify_proof_synthetic(record, proof, expected_root):  # synthetic
     return current_synthetic == expected_root  # synthetic
 ```
 
-**Written by.** I integrated the proof verifier himself.
+**Written by.** I integrated the proof verifier supplied by Codex.
 
-**Use of tools.** I asked how to verify a Merkle proof. Claude helped how to work with it ,then i worked with it.
+**Use of tools.** Codex supplied a verification example. I also asked Claude for guidance on using Merkle proofs.
 
 **Explanation.** When I verify a record, the function hashes its text and works through the sibling hashes in the proof. Each left or right label tells it how to order the two hashes before hashing the pair. The function compares the final result with the block's stored Merkle root. I checked that the original record passed and a changed record failed with the same proof.
 
@@ -80,7 +80,7 @@ def load_chain_suggested(path, miner, genesis_message):  # suggested
     return json.loads(text_suggested)  # suggested
 ```
 
-**Written by.** I integrated and tested the storage code.
+**Written by.** I integrated and tested the storage code supplied by Codex.
 
 **Use of tools.** I asked how to share the chain file. Codex supplied examples for reading and writing JSON and creating the first block.
 
@@ -135,9 +135,9 @@ def find_nonce(header):
         prev_hash_neural = digest_neural  # neural
 ```
 
-**Written by.** I integrated the chain checks based on a other examples from internet.
+**Written by.** I integrated the chain checks using a Codex example and consulted other online examples.
 
-**Use of tools.** I asked how to verify the chain. Ai give me exact explanaitions for working with it.
+**Use of tools.** I asked how to verify the chain. Codex supplied example checks and helped test an altered record.
 
 **Explanation.** When I choose Verify, the program checks block numbers and previous hashes in order. It recalculates each block's Merkle root and header hash and checks the mining target after the genesis block. The verifier stops at the first failed check and reports its block number. After I changed a record in block 1, it reported a Merkle root mismatch.
 
@@ -168,6 +168,8 @@ def find_nonce(header):
             auto_merkle_proof(miner)  # auto
 ```
 
-**Written by.** I adapted the menu and connected the commands.
+**Written by.** I adapted the menu and connected the commands using Codex examples.
+
+**Use of tools.** I asked where to connect the menu options. Codex supplied example calls for the block details and Merkle proof handlers.
 
 **Explanation.** I used the menu to add records, mine a block, inspect its contents, and verify the chain. The loop reads the chain, displays the menu, and calls the handler for the number I enter. Commands that need the latest data read the shared file again. In the demo, I mined a block in Miner1 and verified it from Miner2.
