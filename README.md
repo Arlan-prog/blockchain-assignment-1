@@ -14,7 +14,7 @@ python3 -B client.py Miner1
 python3 -B client.py Miner2
 ```
 
-Both clients use `chain.json` next to `client.py`. The first launch creates a genesis block with the record `assisted by Codex`, which credits the help with block creation and storage. Later launches resume the saved chain, including any pending records.
+Both clients use `chain.json` next to `client.py`. If the file is missing, the first launch creates a genesis block with the record `Genesis`. Later launches resume the saved chain, including its genesis record and any pending records.
 
 | Command | Action |
 | --- | --- |
@@ -68,4 +68,4 @@ The student assembled and ran the project, implemented variants of the SHA-256 r
 
 Source files containing Codex-provided or Codex-derived lines include `merkle.py`, `blockchain.py`, `client.py`, and `test_blockchain.py`. Codex added the mining and altered-chain tests. [PROMPTS.md](PROMPTS.md) records the assistance by area, including the SHA-256 reference examples and report assistance.
 
-The source marks identified Codex examples with `synthetic`, `suggested`, `neural`, or `auto` as applicable. The additional tests use `[AI]`. Verification errors from the marked checks end in `(neural)`. The early demonstration captures predate those source annotations.
+The source at commit `1e47c0b` used `synthetic`, `suggested`, `neural`, and `auto` to mark identified Codex examples, and `[AI]` for the additional tests. At that revision, the genesis record was `assisted by Codex` and verification errors from the marked checks ended in `(neural)`. Commit `92c9926` removed those inline markers and error suffixes and set the genesis record to `Genesis`. The contributions are recorded above and in [PROMPTS.md](PROMPTS.md).
