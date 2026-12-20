@@ -46,6 +46,12 @@ python3 -B -m unittest -v
 
 The tests cover SHA-256 digest vectors, Merkle roots and proofs, mining and shared-state updates, and verification of an altered chain.
 
+The avalanche example changes one character. Run this command to reproduce the 122 changed bits reported for `abc` and `abd`.
+
+```bash
+python3 -B -c 'from sha256 import sha256; print((int(sha256(b"abc"), 16) ^ int(sha256(b"abd"), 16)).bit_count())'
+```
+
 ## Project structure
 
 - `sha256.py` implements SHA-256 with the constants from [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf).
@@ -61,3 +67,5 @@ The tests cover SHA-256 digest vectors, Merkle roots and proofs, mining and shar
 The student assembled and ran the project, implemented variants of the SHA-256 routines and nonce loop, and ran the SHA-256, Merkle, and mining checks. Codex supplied examples for SHA-256, the Merkle tree, chain storage, mining and verification, and the console client. The student reported writing the padding variant. The saved Merkle proof generation and verification code uses Codex examples, while the student integrated the Merkle module and ran its tests. The block header and JSON storage implementation also uses Codex examples.
 
 Source files containing Codex-provided or Codex-derived lines include `merkle.py`, `blockchain.py`, `client.py`, and `test_blockchain.py`. Codex added the mining and altered-chain tests. [PROMPTS.md](PROMPTS.md) records the assistance by area, including the SHA-256 reference examples and report assistance.
+
+The source marks identified Codex examples with `synthetic`, `suggested`, `neural`, or `auto` as applicable. The additional tests use `[AI]`. Verification errors from the marked checks end in `(neural)`. The early demonstration captures predate those source annotations.
