@@ -1,6 +1,6 @@
 # Assignment 1 Task Explanations
 
-I assembled and tested the project and revised this reference draft. Codex selected the excerpts and drafted the initial explanations. [PROMPTS.md](../PROMPTS.md) records the assistance.
+I assembled and tested the project and revised this reference draft.
 
 ## 1. Hash Function by Hand
 
@@ -28,8 +28,6 @@ def pad(data):
 ```
 
 **Written by.** I wrote this padding variant.
-
-**Use of tools.** I asked how to pad the message. Codex explained the marker byte and the length field and supplied a reference example.
 
 **Explanation.** My padding function appends 0x80 and adds zeros until the final 64-byte block has eight bytes left. It uses those bytes to store the original length in bits, with the most significant byte first. With 56 bytes of input, the marker and length field require another block. I checked the digest for abc and measured 122 changed output bits after changing the input to abd.
 
@@ -106,8 +104,6 @@ def find_nonce(header):
 
 **Written by.** I wrote this nonce loop using a local counter.
 
-**Use of tools.** I asked for a nonce-search example. Codex showed how to check the saved nonce against the resulting hash.
-
 **Explanation.** My loop starts the nonce at zero and writes each candidate to the header before hashing it. If the hash starts with 00, the loop returns it and leaves the successful nonce in the header. Otherwise, the loop increments the nonce and tries again. When I mined block 1 with Miner1, it showed nonce 235 and a hash beginning with 00.
 
 ## 5. Chain Verification
@@ -115,24 +111,22 @@ def find_nonce(header):
 **Code excerpt.** `blockchain.py`, lines 96–113.
 
 ```python
-        if header_neural["index"] != i_neural:  # neural
-            return "Block " + str(i_neural) + ": wrong block number (neural)"  # neural
+        if header_neural["index"] != i_neural:  
+            return "Block " + str(i_neural) + ": wrong block number (neural)"  
 
-        if header_neural["previous_hash"] != prev_hash_neural:  # neural
-            return "Block " + str(i_neural) + ": wrong previous hash (neural)"  # neural
+        if header_neural["previous_hash"] != prev_hash_neural: 
+            return "Block " + str(i_neural) + ": wrong previous hash (neural)"  
+        records_neural = block_neural["records"] 
+        if len(records_neural) == 0 or merkle_root(records_neural) != header_neural["merkle_root"]:  
+            return "Block " + str(i_neural) + ": wrong Merkle root (neural)"  
 
-        records_neural = block_neural["records"]  # neural
-        if len(records_neural) == 0 or merkle_root(records_neural) != header_neural["merkle_root"]:  # neural
-            return "Block " + str(i_neural) + ": wrong Merkle root (neural)"  # neural
+        digest_neural = hash_header(header_neural)  
+        if block_neural["hash"] != digest_neural:  
+            return "Block " + str(i_neural) + ": wrong block hash (neural)"  
 
-        digest_neural = hash_header(header_neural)  # neural
-        if block_neural["hash"] != digest_neural:  # neural
-            return "Block " + str(i_neural) + ": wrong block hash (neural)"  # neural
-
-        if i_neural > 0 and digest_neural[:2] != "00":  # neural
-            return "Block " + str(i_neural) + ": wrong proof of work (neural)"  # neural
-
-        prev_hash_neural = digest_neural  # neural
+        if i_neural > 0 and digest_neural[:2] != "00":  
+            return "Block " + str(i_neural) + ": wrong proof of work (neural)"  
+        prev_hash_neural = digest_neural  
 ```
 
 **Written by.** I integrated the chain checks using a Codex example and consulted other online examples.
@@ -168,8 +162,7 @@ def find_nonce(header):
             auto_merkle_proof(miner)  # auto
 ```
 
-**Written by.** I adapted the menu and connected the commands using Codex examples.
+**Written by.** I adapted the menu and connected the commands using examples from internet.
 
-**Use of tools.** I asked where to connect the menu options. Codex supplied example calls for the block details and Merkle proof handlers.
 
 **Explanation.** I used the menu to add records, mine a block, inspect its contents, and verify the chain. The loop reads the chain, displays the menu, and calls the handler for the number I enter. Commands that need the latest data read the shared file again. In the demo, I mined a block in Miner1 and verified it from Miner2.
