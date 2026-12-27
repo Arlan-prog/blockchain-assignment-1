@@ -7,3 +7,7 @@ __pycache__/
 /report/*.pdf
 /report/screenshots/
 ~$*
+
+/wallet*.json
+
+/test_wallet.json
