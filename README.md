@@ -1,10 +1,10 @@
-# Bitcoin-style Mining
+# Assignment 2 — Accounts, Signed Transactions, and Proof of Stake
 
-AITU Blockchain Technologies 1, Assignment 1. This Python console project implements SHA-256, a Merkle tree, and a shared blockchain with a simple proof-of-work rule.
+AITU Blockchain Technologies 1. This Python console project uses student-implemented RSA with a modulus of at least 512 bits, RSA signatures, and a ledger of unspent transaction outputs (UTXO). It reuses the SHA-256 and Merkle tree modules from Assignment 1. The Proof of Stake rule selects who can create the next block based on the coins locked before that block.
 
-## Run the demo
+## Run the program
 
-Use Python 3. The project uses the standard library and requires no package installation. From the repository root, start a client in each of two terminal windows.
+Use Python 3. The project requires no third-party packages. From the repository root, open two terminal windows in the same directory. Run one client in each window.
 
 ```bash
 python3 -B client.py Miner1
@@ -14,58 +14,52 @@ python3 -B client.py Miner1
 python3 -B client.py Miner2
 ```
 
-Both clients use `chain.json` next to `client.py`. The first launch creates a genesis block with the record `assisted by Codex`, which credits the help with block creation and storage. Later launches resume the saved chain, including any pending records.
+`Miner1` and `Miner2` are client labels. Both clients read `chain-pos.json` next to `client.py`. On the first run, the program creates a genesis block that locks 50 coins for the account named `Validator`. It stores private keys separately in `wallet.json`. The chain and wallet files are local and ignored by Git.
 
-| Command | Action |
+| Menu | Action |
 | --- | --- |
-| `1` | Add a text record to the shared pending list. |
-| `2` | Show pending records. |
-| `3` | Mine a block, save it to the shared chain, and clear the pending list. The output shows the block number, record count, Merkle root, nonce, and block hash. |
-| `4` | Verify the saved chain and report the first check that fails. |
-| `5` | List blocks and show the selected block's header, records, and hash. |
-| `6` | Select a block and record, show the sibling hashes, and verify the record against the Merkle root in the block header. |
+| `1` | Create an account and queue its 100-coin faucet transaction. |
+| `2` | Show available and locked balances for wallet accounts. |
+| `3` | Sign and queue a transfer. Enter the sender's wallet name, the receiver's name or full `e:n` address, and an amount. |
+| `4` | Queue a stake transaction to lock coins. |
+| `5` | Select a locked output and queue an unstake transaction. |
+| `6` | Create a block if the wallet has the selected validator's key. |
+| `7` | Verify the chain and report the first invalid block. |
+| `8` | List the blocks and show the selected block's details. |
+| `9` | Find a transaction by full ID and show its waiting or confirmed status. |
+| `10` | Show an account's confirmed transaction history. |
 | `0` | Exit the client. |
 
-On a new chain, choose `1` in Miner1 for each of these three records.
+### Two-client demo
 
-```text
-Alice -> Bob: 30
-Bob -> Carol: 20
-Carol -> Alice: 10
-```
+Start with a fresh chain and wallet in a separate copy of the Python files if you want the block numbers below to match.
 
-Choose `3` in Miner1 to mine block 1. It has the reward and the three records. Choose `4` in Miner2 to verify the same chain. In Miner2, add another record and mine block 2. Then verify the result and mine block 3 in Miner1.
+1. In Miner1, use `1` to create `Alice` and `Bob`, then use `6` to create block 1. In Miner2, use `2` to see 100 available coins for each account.
+2. In Miner1, use `3` to send 30 from `Alice` to `Bob`, then use `6` to create block 2. In Miner2, use `2` to see Alice with 70 and Bob with 130. Use `7` to check that the output is `Blockchain is valid`.
+3. Use `8` to open block 2 and copy the transfer's `id`. Use `9` to look up that ID and confirm it is in block 2. Use `10` to see `transfer -30` in Alice's history and `transfer +30` in Bob's.
+4. In Miner1, use `4` to lock 50 coins for `Bob`, then use `6` to confirm the stake. In Miner2, use `2` to see Bob with 80 available and 50 locked. Bob is eligible to create blocks from the next block onward.
 
-To check a Merkle proof, choose `6`, select block `1` and record `1`, then press Enter to verify the saved record. Record `0` is the miner reward. To demonstrate tamper detection, back up `chain.json`, edit an old record in the file, then choose `4` in either client. Restore the backup after the demonstration.
+## Run the tests
 
-## Tests
-
-```bash
-python3 -B -m unittest -v
-```
-
-The tests cover SHA-256 digest vectors, Merkle roots and proofs, mining and shared-state updates, and verification of an altered chain.
-
-The avalanche example changes one character. Run this command to reproduce the 122 changed bits reported for `abc` and `abd`.
+Run the full suite from the repository root.
 
 ```bash
-python3 -B -c 'from sha256 import sha256; print((int(sha256(b"abc"), 16) ^ int(sha256(b"abd"), 16)).bit_count())'
+python3 -B -m unittest discover -v
 ```
 
-## Project structure
+Run only the Assignment 2 tests with:
 
-- `sha256.py` implements SHA-256 with the constants from [FIPS 180-4](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf).
-- `merkle.py` builds roots and generates and verifies proofs. Each parent hashes the concatenated hexadecimal text of its child hashes. At an odd-sized level, the final hash is paired with itself.
-- `blockchain.py` stores the chain and the pending list in one JSON file. It hashes each block's header, including the Merkle root and previous block hash. Mining searches nonce values until a header hash starts with `00`.
-- `client.py` connects the console commands to the shared chain.
-- `test_blockchain.py` contains the automated checks.
+```bash
+python3 -B -m unittest -v test_assignment2
+```
 
-## Limits and contribution
+`test_assignment2.py` covers RSA encryption and decryption, signature verification, transaction validation and change, validator selection, block rewards, staking, and rejection of invalid data. `test_blockchain.py` contains the Assignment 1 regression tests, including the SHA-256 and Merkle checks. The Proof of Stake tests use temporary chain and wallet files.
 
-**This simplified project is for learning only. It has not been audited. Never use it for real data or money.** Records are plain text. The demo uses one shared local file, sequential writes from the clients, and a fixed two-digit hexadecimal mining target.
+## Project files
 
-The student assembled and ran the project, implemented variants of the SHA-256 routines and nonce loop, and ran the SHA-256, Merkle, and mining checks. Codex supplied examples for SHA-256, the Merkle tree, chain storage, mining and verification, and the console client. The student reported writing the padding variant. Akytuly Ardak wrote the Merkle root routine, integrated the Merkle module, and ran its tests. Codex supplied the parent-level helper and the proof generation and verification code. The block header and JSON storage implementation also uses Codex examples.
+- `rsa.py` and `signature.py` implement RSA operations and digital signatures.
+- `wallet.py` manages local accounts and private keys.
+- `transactions.py` builds and checks signed transactions and tracks unspent outputs.
+- `pos_chain.py` manages the Proof of Stake chain, validator selection, block rewards, and verification.
+- `client.py` runs the console and explorer. `sha256.py` and `merkle.py` supply the reused hash and Merkle functions. `blockchain.py` contains the Assignment 1 Proof of Work implementation used by its tests.
 
-Source files containing Codex-provided or Codex-derived lines include `merkle.py`, `blockchain.py`, `client.py`, and `test_blockchain.py`. Codex added the mining and altered-chain tests. [PROMPTS.md](PROMPTS.md) records the assistance by area, including the SHA-256 reference examples and report assistance.
-
-The source marks identified Codex examples with `synthetic`, `suggested`, `neural`, or `auto` as applicable. The additional tests use `[AI]`. Verification errors from the marked checks end in `(neural)`. The early demonstration captures predate those source annotations.
