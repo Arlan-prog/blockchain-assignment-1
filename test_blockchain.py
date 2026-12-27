@@ -1,4 +1,3 @@
-# Contains Codex-derived code. See PROMPTS.md for the source attribution.
 import unittest
 from pathlib import Path  # [AI]
 from tempfile import TemporaryDirectory  # [AI]
