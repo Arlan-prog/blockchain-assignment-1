@@ -18,10 +18,10 @@ class BlockchainTests(unittest.TestCase):
         root = merkle_root(records)
         proof = merkle_proof(records, 2)
 
-        # настоящая запись проходит проверку
+
         self.assertTrue(verify_proof("c", proof, root))
 
-        # подделанная запись не проходит
+
         self.assertFalse(verify_proof("x", proof, root))
 
     def test_sha256_empty(self):

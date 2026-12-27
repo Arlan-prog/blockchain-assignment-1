@@ -115,12 +115,12 @@ def check_chain_neural(chain):  # neural
     return "Blockchain is valid"  # neural
 
 
-# Public names retained for the existing clients and tests.  # suggested
+# suggested
 hash_header = hash_header_suggested  # suggested
 create_block = create_block_suggested  # suggested
 save_chain = save_chain_suggested  # suggested
 load_chain = load_chain_suggested  # suggested
 
 
-# Public names retained for the existing clients and tests.  # neural
+# neural
 verify_chain = check_chain_neural  # neural

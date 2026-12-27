@@ -23,17 +23,17 @@ ROUND_CONSTANTS = (
 )
 
 def pad(data):
-    # длина сообщения в битах
+
     bit_length = len(data) * 8
 
-    # добавляем байт 0x80 (это бит "1" и семь нулей)
+
     padded = data + b"\x80"
 
-    # добиваем нулями, пока длина не станет 56 по модулю 64
+
     zeros = (56 - len(padded)) % 64
     padded += b"\x00" * zeros
 
-    # длину в битах раскладываем на 8 байт вручную, старший байт первым
+
     length_bytes = b""
     for i in range(7, -1, -1):
         length_bytes += bytes([(bit_length >> (i * 8)) & 0xFF])

@@ -74,7 +74,7 @@ def is_probable_prime(n, rounds=10):
 
 def generate_prime():
     while True:
-        number = secrets.randbits(255) + 2 ** 255   # 256 бит
+        number = secrets.randbits(255) + 2 ** 255
         if number % 2 == 0:
             number = number + 1
         if is_probable_prime(number):

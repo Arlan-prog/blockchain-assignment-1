@@ -70,7 +70,7 @@ def verify_proof_synthetic(record, proof, expected_root):  # synthetic
     return current_synthetic == expected_root  # synthetic
 
 
-# Public names retained for the existing clients and tests.  # synthetic
+# synthetic
 parent_level = parent_level_synthetic  # synthetic
 merkle_proof = merkle_proof_synthetic  # synthetic
 verify_proof = verify_proof_synthetic  # synthetic
