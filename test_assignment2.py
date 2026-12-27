@@ -1,27 +1,27 @@
-# Contains Codex-generated tests. See PROMPTS.md for attribution.
-import unittest  # [AI]
-from pathlib import Path  # [AI]
-from tempfile import TemporaryDirectory  # [AI]
-from unittest.mock import patch  # [AI]
+
+import unittest 
+from pathlib import Path 
+from tempfile import TemporaryDirectory  
+from unittest.mock import patch
 
 import pos_chain  # [AI]
-from rsa import decrypt, encrypt, generate_keys  # [AI]
-from signature import sign, verify  # [AI]
-from transactions import (  # [AI]
-    build_utxo,  # [AI]
-    create_faucet,  # [AI]
-    create_stake,  # [AI]
-    create_transfer,  # [AI]
-    create_unstake,  # [AI]
-    get_balance,  # [AI]
-    validate_transfer,  # [AI]
+from rsa import decrypt, encrypt, generate_keys  
+from signature import sign, verify  
+from transactions import ( 
+    build_utxo,  # ардак
+    create_faucet,  
+    create_stake,  # 
+    create_transfer,  # 
+    create_unstake,  # 
+    get_balance,  # 
+    validate_transfer,  # 
 )  # [AI]
 
 
-class RSASignatureTests_generated(unittest.TestCase):  # [AI]
-    @classmethod  # [AI]
-    def setUpClass(cls):  # [AI]
-        cls.public_key_artificial, cls.private_key_artificial = generate_keys()  # [AI]
+class RSASignatureTests_generated(unittest.TestCase):  # 
+    @classmethod  
+    def setUpClass(cls):  # 
+        cls.public_key_artificial, cls.private_key_artificial = generate_keys()  
         cls.other_public_key_artificial, cls.other_private_key_artificial = generate_keys()  # [AI]
 
     def test_rsa_assignment_example_artificial(self):  # [AI]
