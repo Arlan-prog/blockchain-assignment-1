@@ -1,55 +1,58 @@
-
 import json
 from datetime import datetime, timezone
-
-from merkle import merkle_root
-from sha256 import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-def hash_header_suggested(header):  
-    text_suggested = json.dumps(header, sort_keys=True, separators=(",", ":"))  
-    return sha256(text_suggested.encode("utf-8"))  
+from merkle import merkle_root
+from sha256 import sha256
 
 
-def create_block_suggested(index, previous_hash, miner, records):  
-    records = list(records)  
-    header_suggested = {  
-        "index": index,  
-        "timestamp": datetime.now(timezone.utc).isoformat(),  
-        "previous_hash": previous_hash,  
-        "merkle_root": merkle_root(records),  
-        "miner": miner,  
-        "nonce": 0,  
-    }  
-    return {  
-        "header": header_suggested,  
-        "records": records,  
-        "hash": hash_header_suggested(header_suggested),  
-    }  
-def save_chain_suggested(path, chain):  
-    path = Path(path)  
-    text_suggested = json.dumps(chain, ensure_ascii=False, indent=2) + "\n"  
-
-    with TemporaryDirectory(dir=path.parent) as folder_suggested:  
-        temporary_path_suggested = Path(folder_suggested) / path.name  
-        temporary_path_suggested.write_text(text_suggested, encoding="utf-8")  
-        temporary_path_suggested.replace(path)  
+def hash_header(header):
+    text = json.dumps(header, sort_keys=True, separators=(",", ":"))
+    return sha256(text.encode("utf-8"))
 
 
-def load_chain_suggested(path, miner, genesis_message):  
-    path = Path(path)  
-    try:  
-        text_suggested = path.read_text(encoding="utf-8")  
-    except FileNotFoundError:  
-        chain_suggested = {  
-            "blocks": [create_block_suggested(0, None, miner, [genesis_message])],  
-            "pending": [],  
-        }  
-        save_chain_suggested(path, chain_suggested)  
-        return chain_suggested  
+def create_block(index, previous_hash, miner, records):
+    records = list(records)
+    header = {
+        "index": index,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "previous_hash": previous_hash,
+        "merkle_root": merkle_root(records),
+        "miner": miner,
+        "nonce": 0,
+    }
+    return {
+        "header": header,
+        "records": records,
+        "hash": hash_header(header),
+    }
 
-    return json.loads(text_suggested)  
+
+def save_chain(path, chain):
+    path = Path(path)
+    text = json.dumps(chain, ensure_ascii=False, indent=2) + "\n"
+
+    with TemporaryDirectory(dir=path.parent) as folder:
+        temporary_path = Path(folder) / path.name
+        temporary_path.write_text(text, encoding="utf-8")
+        temporary_path.replace(path)
+
+
+def load_chain(path, miner, genesis_message):
+    path = Path(path)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        chain = {
+            "blocks": [create_block(0, None, miner, [genesis_message])],
+            "pending": [],
+        }
+        save_chain(path, chain)
+        return chain
+
+    return json.loads(text)
+
 
 def find_nonce(header):
     nonce = 0
@@ -62,6 +65,7 @@ def find_nonce(header):
             return digest
 
         nonce += 1
+
 
 def mine_block(path, miner, genesis_message):
     chain = load_chain(path, miner, genesis_message)
@@ -81,46 +85,37 @@ def mine_block(path, miner, genesis_message):
     save_chain(path, chain)
 
     return block
-def check_chain_neural(chain): 
-    blocks_neural = chain["blocks"] 
-
-    if len(blocks_neural) == 0: 
-        return "Blockchain has no genesis block (neural)" 
-
-    prev_hash_neural = None 
-
-    for i_neural in range(len(blocks_neural)): 
-        block_neural = blocks_neural[i_neural] 
-        header_neural = block_neural["header"] 
-
-        if header_neural["index"] != i_neural: 
-            return "Block " + str(i_neural) + ": wrong block number (neural)" 
-
-        if header_neural["previous_hash"] != prev_hash_neural: 
-            return "Block " + str(i_neural) + ": wrong previous hash (neural)" 
-
-        records_neural = block_neural["records"] 
-        if len(records_neural) == 0 or merkle_root(records_neural) != header_neural["merkle_root"]: 
-            return "Block " + str(i_neural) + ": wrong Merkle root (neural)" 
-
-        digest_neural = hash_header(header_neural) 
-        if block_neural["hash"] != digest_neural: 
-            return "Block " + str(i_neural) + ": wrong block hash (neural)" 
-
-        if i_neural > 0 and digest_neural[:2] != "00": 
-            return "Block " + str(i_neural) + ": wrong proof of work (neural)" 
-
-        prev_hash_neural = digest_neural 
-
-    return "Blockchain is valid" 
 
 
+def verify_chain(chain):
+    blocks = chain["blocks"]
 
-hash_header = hash_header_suggested  
-create_block = create_block_suggested  
-save_chain = save_chain_suggested  
-load_chain = load_chain_suggested  
+    if len(blocks) == 0:
+        return "Blockchain has no genesis block"
 
+    prev_hash = None
 
-# neural
-verify_chain = check_chain_neural 
+    for i in range(len(blocks)):
+        block = blocks[i]
+        header = block["header"]
+
+        if header["index"] != i:
+            return "Block " + str(i) + ": wrong block number"
+
+        if header["previous_hash"] != prev_hash:
+            return "Block " + str(i) + ": wrong previous hash"
+
+        records = block["records"]
+        if len(records) == 0 or merkle_root(records) != header["merkle_root"]:
+            return "Block " + str(i) + ": wrong Merkle root"
+
+        digest = hash_header(header)
+        if block["hash"] != digest:
+            return "Block " + str(i) + ": wrong block hash"
+
+        if i > 0 and digest[:2] != "00":
+            return "Block " + str(i) + ": wrong proof of work"
+
+        prev_hash = digest
+
+    return "Blockchain is valid"
